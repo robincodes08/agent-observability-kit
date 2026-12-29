@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-observability-kit"
+version = "0.1.0"
+description = "Lightweight observability for LLM agents: trace spans, token/cost accounting, latency percentiles, alert thresholds — offline, no API key"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Piyush Mishra" }]
+keywords = ["llm", "agents", "observability", "tracing", "cost", "latency"]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
