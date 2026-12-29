@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Threshold check gate (demo traces)
+        run: PYTHONPATH=src python -m agent_observability.check --demo --max-avg-cost 0.10 --max-p95-ms 5000 --max-error-rate 0.5
+      - name: Demo smoke test
+        run: PYTHONPATH=src python examples/demo.py
